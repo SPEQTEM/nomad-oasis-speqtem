@@ -157,6 +157,12 @@ the hub derives its login callback from it (`OAUTH_CALLBACK_URL: ""` in `docker-
 `/backend/north/` location passes `Host: $nomad_public_host` and `X-Scheme: https`). Check: `curl -s https://nomad.physik.hu-berlin.de/config.js | grep -o '"api_host": "[^"]*"'`
 must show `nomad.physik.hu-berlin.de`.
 
+If an update brings back files without these changes (symptoms: dashboards "not logged in", or NORTH tools with
+"400: Bad Request | OAuth state missing from cookies" on `nomad…`), run `bash scripts/fix_two_hosts.sh` in
+`/data-pool` (`--check` only reports). It patches `configs/nginx_maps_conf`, `configs/nginx_base_conf` and
+`docker-compose.yml` (backups `*.bak-<time>`), tests nginx, restarts `north` and `proxy` and shows the host names
+both hosts hand out.
+
 ## Updating a plugin later
 
 Change its commit hash in `pyproject.toml`, push, wait for the images, then on the
