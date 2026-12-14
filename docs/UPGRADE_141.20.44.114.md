@@ -163,6 +163,19 @@ If an update brings back files without these changes (symptoms: dashboards "not 
 `docker-compose.yml` (backups `*.bak-<time>`), tests nginx, restarts `north` and `proxy` and shows the host names
 both hosts hand out.
 
+## Updating everything with one command
+
+`scripts/update_nomad.sh` (run from anywhere, e.g. your home directory) pulls the new images (NOMAD with plugins
+and dashboards, NORTH tools), re-applies the two-host fixes, restarts, waits for the app (up to 40 min) and checks
+both host names. It continues in the background, so you can log out:
+
+```
+curl -fsSLO https://raw.githubusercontent.com/christophys/nomad-oasis-distro/main/scripts/update_nomad.sh
+bash update_nomad.sh
+tail -f ~/nomad-update.log        # progress (Ctrl+C stops watching, not the update)
+cat ~/nomad-update.status         # RUNNING / OK / FAILED / DONE WITH n PROBLEM(S)
+```
+
 ## Updating a plugin later
 
 Change its commit hash in `pyproject.toml`, push, wait for the images, then on the

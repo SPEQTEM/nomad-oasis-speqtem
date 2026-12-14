@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # Make NOMAD (GUI, dashboards, NORTH tools) work under both host names again:
 #   elabftw.physik.hu-berlin.de and nomad.physik.hu-berlin.de
-# Run in /data-pool:   bash fix_two_hosts.sh            (or: bash fix_two_hosts.sh --check  to only look)
+# Run in /data-pool:   bash fix_two_hosts.sh            (or: bash fix_two_hosts.sh --check  to only look,
+#                                                         bash fix_two_hosts.sh --files-only  to patch without restart)
 # Every changed file is first copied to <file>.bak-<date-time>.  Running it twice changes nothing.
 set -euo pipefail
 cd "${OASIS_DIR:-/data-pool}"
 CHECK_ONLY=0; [[ "${1:-}" == "--check" ]] && CHECK_ONLY=1
+FILES_ONLY=0; [[ "${1:-}" == "--files-only" ]] && FILES_ONLY=1
 COMPOSE=docker-compose.yml; [[ -f $COMPOSE ]] || COMPOSE=docker-compose.yaml
 export CHECK_ONLY COMPOSE
 
@@ -162,7 +164,7 @@ if os.path.exists(p):
 print("\nchanged:", ", ".join(changed) if changed else "nothing")
 PY
 
-if [[ $CHECK_ONLY == 1 ]]; then exit 0; fi
+if [[ $CHECK_ONLY == 1 || $FILES_ONLY == 1 ]]; then exit 0; fi
 
 echo; echo "== test the nginx configuration and restart proxy and north"
 docker compose -f "$COMPOSE" exec -T proxy nginx -t
