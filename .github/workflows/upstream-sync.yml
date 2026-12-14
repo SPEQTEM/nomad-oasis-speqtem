@@ -1,0 +1,56 @@
+name: Sync Christoph upstream
+
+on:
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: christoph-upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+
+    steps:
+      - name: Check upstream and open pull request
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          ahead=$(gh api \
+            "repos/$REPO/compare/main...christophys:main" \
+            --jq '.ahead_by')
+
+          if [[ "$ahead" == "0" ]]; then
+            echo "Already up to date"
+            exit 0
+          fi
+
+          existing=$(gh api --method GET \
+            "repos/$REPO/pulls" \
+            -f state=open \
+            -f base=main \
+            -f head=christophys:main \
+            --jq '.[0].html_url // empty')
+
+          if [[ -n "$existing" ]]; then
+            echo "Sync PR already exists: $existing"
+            exit 0
+          fi
+
+          gh api --method POST "repos/$REPO/pulls" \
+            -f title="Sync Christoph upstream" \
+            -f head=christophys:main \
+            -f base=main \
+            -F maintainer_can_modify=false \
+            -f body="Integrate upstream updates using a merge commit. Verify Docker build before deployment."
