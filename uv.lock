@@ -5407,7 +5407,7 @@ requires-dist = [
     { name = "nomad-north-pyiron", marker = "extra == 'plugins'", specifier = "==0.1.3" },
     { name = "nomad-north-vesta", marker = "extra == 'plugins'", specifier = "==0.1.5" },
     { name = "nomad-north-voila", marker = "extra == 'plugins'", specifier = "==0.1.15" },
-    { name = "nomad-tem-crystallography", marker = "extra == 'plugins'", git = "https://github.com/SPEQTEM/nomad-tem-crystallography.git?rev=247619bf3bf9f72ec8e7fc16d437b1a48d4f1f41" },
+    { name = "nomad-tem-crystallography", marker = "extra == 'plugins'", git = "https://github.com/SPEQTEM/nomad-tem-crystallography.git?rev=ba07d3945796e7eb3228dff3da5be041d8ad5e41" },
 ]
 provides-extras = ["plugins", "jupyter", "gpu-action", "cpu-action", "dev"]
 
@@ -5637,7 +5637,7 @@ wheels = [
 [[package]]
 name = "nomad-tem-crystallography"
 version = "0.1.0"
-source = { git = "https://github.com/SPEQTEM/nomad-tem-crystallography.git?rev=247619bf3bf9f72ec8e7fc16d437b1a48d4f1f41#247619bf3bf9f72ec8e7fc16d437b1a48d4f1f41" }
+source = { git = "https://github.com/SPEQTEM/nomad-tem-crystallography.git?rev=ba07d3945796e7eb3228dff3da5be041d8ad5e41#ba07d3945796e7eb3228dff3da5be041d8ad5e41" }
 dependencies = [
     { name = "crystal-resolver" },
     { name = "fastapi" },
