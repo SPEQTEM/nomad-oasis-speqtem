@@ -30,6 +30,7 @@ repository = "https://github.com/christophys/nomad-oasis-distro"
 [project.optional-dependencies]
 # Add your plugins to the list below.
 plugins = [
+  "nomad-tem-crystallography @ git+https://github.com/SPEQTEM/nomad-tem-crystallography.git@247619bf3bf9f72ec8e7fc16d437b1a48d4f1f41",
   "nomad-north-jupyter>=0.2.6",
   "nomad-gui==2.0.1",
   # Nion Swift NORTH tool (image and file handling configured in configs/nomad.yaml)
